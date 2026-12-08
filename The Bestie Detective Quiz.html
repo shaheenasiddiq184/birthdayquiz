@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Bestie Detective Quiz</title>
+<meta name="claude:search" content="A cute purple birthday quiz for a long-distance best friend. Cartoon versions of two friends host a short multiple-choice game about their friendship, and the final score unlocks a detective title. Similar to a friendship trivia quiz or a this-or-that game.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&amp;family=Quicksand:wght@500;700&amp;display=swap">
+<style>
+:root{--bg:#F3EAFE;--card:#FFFFFF;--ink:#3B2466;--muted:#6A5496;--accent:#7B45C9;--accent-ink:#FFFFFF;--soft:#EBDDFB;--line:#D4BFF3;--good:#1F7A4A;--bad:#B8326F;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1D1430;--card:#2A1D45;--ink:#F1E8FF;--muted:#BBA6E0;--accent:#B58CF0;--accent-ink:#1D1430;--soft:#3A2A5E;--line:#4A3774;--good:#6FD39A;--bad:#FF8FBF}}
+:root[data-theme="dark"]{--bg:#1D1430;--card:#2A1D45;--ink:#F1E8FF;--muted:#BBA6E0;--accent:#B58CF0;--accent-ink:#1D1430;--soft:#3A2A5E;--line:#4A3774;--good:#6FD39A;--bad:#FF8FBF}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Quicksand,system-ui,sans-serif;font-weight:500;line-height:1.5;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px 14px}
+#app{width:100%;max-width:520px;background:var(--card);border:2px solid var(--line);border-radius:28px;padding:24px 20px;text-align:center}
+h1,h2{font-family:Gaegu,'Comic Sans MS',cursive;margin:8px 0;line-height:1.1;color:var(--accent)}
+h1{font-size:44px}h2{font-size:36px}
+p{margin:8px 0;color:var(--muted)}
+.duo{display:flex;align-items:flex-end;justify-content:center;gap:6px}
+.av{width:110px;height:auto}
+.heart{width:34px;height:34px;margin-bottom:60px}
+.tag{font-size:14px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.host{display:flex;align-items:center;gap:10px;text-align:left;margin:14px 0}
+.host .av{width:84px;flex:none}
+.bubble{background:var(--soft);border-radius:20px;padding:12px 16px;font-size:18px;font-weight:700;color:var(--ink)}
+.opts{display:grid;gap:10px;margin-top:10px}
+button{font:inherit;font-weight:700;font-size:17px;min-height:48px;border-radius:16px;padding:10px 16px;cursor:pointer;border:2px solid var(--line);background:var(--card);color:var(--ink);text-align:left}
+button:hover:not(:disabled){border-color:var(--accent)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.go{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);text-align:center;margin-top:14px;min-width:200px}
+button.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 20%,var(--card))}
+button.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--card))}
+button:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700;color:var(--ink);margin-top:12px}
+.score{font-family:Gaegu,'Comic Sans MS',cursive;font-size:56px;color:var(--ink);margin:0}
+.pop{animation:pop .4s ease}
+@keyframes pop{0%{transform:scale(.9);opacity:0}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="h" d="M0 12C-22 -6 -14 -22 0 -10C14 -22 22 -6 0 12Z"/>
+<g id="f"><circle cx="-15" cy="6" r="4.5" fill="#2b1d1d"/><circle cx="15" cy="6" r="4.5" fill="#2b1d1d"/><circle cx="-13.5" cy="4.5" r="1.5" fill="#fff"/><circle cx="16.5" cy="4.5" r="1.5" fill="#fff"/><ellipse cx="-27" cy="19" rx="8" ry="5" fill="#F58FB0" opacity=".55"/><ellipse cx="27" cy="19" rx="8" ry="5" fill="#F58FB0" opacity=".55"/><path d="M-9 19Q0 29 9 19" stroke="#2b1d1d" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+<g id="S"><path d="M-47 2C-50 -62 50 -62 47 2L49 84H-49Z" fill="#3B2A26"/><path d="M-50 110C-50 30 50 30 50 110Z" fill="#5E9BE8"/><circle r="42" fill="#EBBF98"/><path d="M-43 -4C-44 -50 44 -50 43 -4C30 -12 10 -22 -10 -42C-20 -22 -32 -10 -43 -4Z" fill="#3B2A26"/><use href="#f"/></g>
+<g id="A"><path d="M-52 0C-60 -64 60 -64 52 0C58 20 48 30 56 50C62 66 50 70 56 84C44 92 -44 92 -56 84C-50 70 -62 66 -56 50C-48 30 -58 20 -52 0Z" fill="#2A2233"/><path d="M-50 110C-50 30 50 30 50 110Z" fill="#8E5BD1"/><circle r="42" fill="#F0C8A6"/><path d="M-43 -4C-42 -50 42 -50 43 -4C41 -16 36 -22 28 -20C20 -28 8 -24 0 -18C-8 -24 -20 -28 -28 -20C-36 -22 -41 -16 -43 -4Z" fill="#2A2233"/><use href="#f"/><path d="M24 -38L42 -48V-28ZM24 -38L6 -48V-28Z" fill="#C9A8F5"/><circle cx="24" cy="-38" r="5" fill="#F7D774"/></g>
+</defs></svg>
+<main id="app"></main>
+<script>
+var Q=[
+{q:'Which kdrama genre do I love the most?',o:['Thriller or mystery','Fantasy','Romcom','Slice of life'],a:2,say:'Romcom! Yes, even though we read thrillers together.'},
+{q:'What kind of chocolate do I pick?',o:['Dark','Milk','White','Hazelnut-filled'],a:1,say:'Milk chocolate, always.'},
+{q:'What is my comfort drink?',o:['Chai','Coffee','Apple juice','Hot chocolate'],a:2,say:'Apple juice. Yes, really.'},
+{q:'Am I an early bird or a night owl?',o:['Night owl','Early bird','Depends on the day','I just sleep'],a:2,say:'Depends on the day! Some mornings I’m up early, some I’m not.'},
+{q:'Do I peek at spoilers?',o:['Only for the ending','Always','Only when I’m stressed','Never'],a:3,say:'Never. Not even a tiny peek.'},
+{q:'If we were in a thriller, who would I be?',o:['The detective','The one who dies first','The suspicious friend','The secret mastermind'],a:2,say:'The suspicious friend. You know I’d be side-eyeing everyone.'},
+{q:'When I need comfort, I…',o:['Sleep','Eat chocolate','Go for a walk','Watch a drama'],a:3,say:'A drama, of course.'},
+{q:'Where is my dream trip with you?',o:['Seoul','Istanbul','Paris','A long hangout at home'],a:1,say:'Istanbul! Our trip, someday.'},
+{q:'What is my favourite colour?',o:['Purple','Pink','Black','Blue'],a:3,say:'Blue. (Yours is purple, obviously.)'},
+{q:'What is my ideal call night?',o:['Drama marathon','Talking for hours','Playing games','Reading the same thriller'],a:2,say:'Playing games!'}];
+var T=[[10,'Certified Bestie Detective','Perfect score. You know me better than anyone.'],[7,'Senior Bestie Investigator','So close. Only a few clues slipped past you.'],[4,'Rookie Detective','Promising, but we need more call nights for training.'],[0,'Prime Suspect','Are you sure you are my best friend? Time to reopen the case.']];
+var i=0,score=0,locked=false,app=document.getElementById('app');
+function av(id){return '<svg class="av" viewBox="-62 -62 124 176" aria-hidden="true"><use href="#'+id+'"/></svg>';}
+function start(){i=0;score=0;app.innerHTML='<div class="duo pop">'+av('S')+'<svg class="heart" viewBox="-24 -24 48 40" aria-hidden="true"><use href="#h" fill="#F27BA6"/></svg>'+av('A')+'</div><p class="tag">A BIRTHDAY CASE FILE</p><h1>The Bestie Detective Quiz</h1><p>Ten questions about me. Guess right to earn your detective title.</p><button class="go" id="go">Open the case</button>';document.getElementById('go').onclick=ask;}
+function ask(){locked=false;var q=Q[i],h='<p class="tag">CASE FILE '+(i+1)+' OF '+Q.length+'</p><div class="host pop">'+av('S')+'<div class="bubble">'+q.q+'</div></div><div class="opts">';
+q.o.forEach(function(t,k){h+='<button data-k="'+k+'">'+t+'</button>';});
+h+='</div><div class="fb" id="fb" aria-live="polite"></div><div id="nx"></div>';app.innerHTML=h;
+app.querySelectorAll('.opts button').forEach(function(b){b.onclick=function(){pick(+b.dataset.k);};});}
+function pick(k){if(locked)return;locked=true;var q=Q[i],bs=app.querySelectorAll('.opts button'),fb=document.getElementById('fb');
+bs.forEach(function(b,n){b.disabled=true;if(n===q.a)b.className='ok';});
+if(k===q.a){score++;fb.textContent='Yes! '+q.say;}else{bs[k].className='no';fb.textContent='Not quite. '+q.say;}
+var last=i===Q.length-1;document.getElementById('nx').innerHTML='<button class="go" id="n">'+(last?'See my result':'Next clue')+'</button>';
+document.getElementById('n').onclick=function(){i++;if(i<Q.length)ask();else done();};}
+function done(){var r=T.filter(function(t){return score>=t[0];})[0];
+app.innerHTML='<div class="duo pop">'+av('S')+'<svg class="heart" viewBox="-24 -24 48 40" aria-hidden="true"><use href="#h" fill="#F27BA6"/></svg>'+av('A')+'</div><p class="tag">YOUR TITLE</p><h2>'+r[1]+'</h2><p class="score">'+score+' / '+Q.length+'</p><p>'+r[2]+'</p><p><strong>Happy birthday, Ayesha.</strong> Nine years, zero photos together, and a friendship that still wins every case.</p><button class="go" id="again">Play again</button>';
+document.getElementById('again').onclick=start;}
+start();
+</script>
+</body>
+</html>
